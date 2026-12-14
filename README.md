@@ -1,15 +1,25 @@
-# MessageFooter
+# MessageFooter + Translator plugins
 
-An [Aliucord](https://github.com/Aliucord/Aliucord) plugin (Discord Android mod) built from the
+Aliucord (Discord Android mod) plugins built from the
 [Aliucord plugins-template](https://github.com/Aliucord/plugins-template).
+
+| Plugin | Command | What it does |
+| --- | --- | --- |
+| **MessageFooter** | `/messagefooter` | Scaffold/status plugin (placeholder) |
+| **Translator** | `/translate` | Translate text — auto-detect source, any target language. DIY: `Http.simpleGet` + built-in `org.json`, Google gtx with MyMemory fallback, zero libraries |
 
 ## Project layout
 
 ```
-plugins/MessageFooter/
-├── build.gradle.kts        # version, description, changelog, deploy flag
-└── src/main/kotlin/com/bbnnbhgg/messagefooter/
-    └── MessageFooter.kt    # plugin entry point (@AliucordPlugin class)
+plugins/
+├── MessageFooter/
+│   ├── build.gradle.kts        # version, description, changelog, deploy flag
+│   └── src/main/kotlin/com/bbnnbhgg/messagefooter/
+│       └── MessageFooter.kt    # plugin entry point (@AliucordPlugin class)
+└── Translator/
+    ├── build.gradle.kts
+    └── src/main/kotlin/com/bbnnbhgg/translator/
+        └── Translator.kt       # /translate with gtx + MyMemory endpoints
 ```
 
 ## Building

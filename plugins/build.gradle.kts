@@ -17,8 +17,9 @@ subprojects {
     }
 
     configure<LibraryExtension> {
-        // Package name for the MessageFooter plugin
-        namespace = "com.bbnnbhgg.messagefooter"
+        // Package name derived from the plugin project name
+        // (MessageFooter -> com.bbnnbhgg.messagefooter, Translator -> com.bbnnbhgg.translator)
+        namespace = "com.bbnnbhgg.${project.name.lowercase()}"
         compileSdk = 36
 
         defaultConfig {

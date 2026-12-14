@@ -26,14 +26,21 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
 
-      - name: Build MessageFooter plugin
+      - name: Build plugins
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon :plugins:MessageFooter:make
+          ./gradlew --no-daemon make
 
-      - name: Upload built plugin zip
+      - name: Upload MessageFooter plugin zip
         uses: actions/upload-artifact@v7
         with:
           name: MessageFooter-plugin
           path: plugins/MessageFooter/build/outputs/**/*.zip
+          if-no-files-found: error
+
+      - name: Upload Translator plugin zip
+        uses: actions/upload-artifact@v7
+        with:
+          name: Translator-plugin
+          path: plugins/Translator/build/outputs/**/*.zip
           if-no-files-found: error
