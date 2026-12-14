@@ -5,7 +5,7 @@ import android.graphics.drawable.Drawable
 import com.aliucord.Utils
 import com.aliucord.annotations.AliucordPlugin
 import com.aliucord.entities.Plugin
-import com.discord.models.domain.Message
+import com.discord.models.message.Message
 import com.discord.widgets.chat.list.WidgetChatList
 
 /**
