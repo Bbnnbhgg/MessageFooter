@@ -14,7 +14,9 @@ plugins/MessageFooter/
 
 ## Building
 
-CI builds it automatically on every push (`.github/workflows/build.yml`):
+CI builds it automatically on every push, and on demand via **workflow_dispatch**
+(used by the `ci-mcp` server to trigger/inspect builds from any MCP client).
+Workflow: `.github/workflows/build.yml`:
 
 ```bash
 ./gradlew --no-daemon :plugins:MessageFooter:make
