@@ -1,6 +1,8 @@
 name: Build Aliucord Plugin
 
 on:
+  workflow_dispatch:
+
   push:
     branches: [ "**" ]
 
