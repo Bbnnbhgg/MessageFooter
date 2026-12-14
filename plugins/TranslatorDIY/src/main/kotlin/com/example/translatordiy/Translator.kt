@@ -56,7 +56,29 @@ fun TranslatorDIY.translateText(text: String): Pair<String, String?> {
         if (attempt == 0) Thread.sleep(1_500) // single retry + delay (spec)
     }
 
-    // --- Fallback: LibreTranslate (if configured) --------------------------
+    // --- Fallback2: MyMemory (works from the phone's networks; gtx is
+    // frequently rate-limited429 from residential/mobile IPs) --------------
+    try {
+        val url = "https://api.mymemory.translated.net/get" +
+            "?q=${enc(text)}&langpair=Autodetect|${enc(to)}"
+        val obj = JSONObject(Http.simpleGet(url))
+        val status = obj.optInt("responseStatus", 200)
+        if (status == 200) {
+            val data = obj.optJSONObject("responseData")
+            val translated = data?.optString("translatedText", "") ?: ""
+            if (translated.isNotBlank() && !translated.startsWith("MYMEMORY WARNING")) {
+                val detected = data?.optString("detectedLanguage", "")?.ifEmpty { null }
+                return translated to detected
+            }
+            lastError = translated.ifBlank { "MyMemory returned nothing (daily quota?)" }
+        } else {
+            lastError = obj.optString("responseDetails", "MyMemory error $status")
+        }
+    } catch (e: Exception) {
+        lastError = "MyMemory: ${e.message ?: e.javaClass.simpleName}"
+    }
+
+    // --- Fallback3: LibreTranslate (if configured) -------------------------
     val ltBase = settings.getString("libreTranslateUrl", "")?.trim()?.trimEnd('/') ?: ""
     if (ltBase.isNotEmpty()) {
         try {

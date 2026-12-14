@@ -1,6 +1,6 @@
 import com.android.build.gradle.LibraryExtension
 
-version = "1.0.0" // Plugin version. Increment this to trigger an update
+version = "1.0.1" // Plugin version. Increment this to trigger an update
 description = "Long-press a message → Translate message: dialog with Copy / Retranslate"
 
 // The spec calls for package com.example.translatordiy — override the
@@ -13,6 +13,9 @@ aliucord {
     // Changelog of your plugin
     changelog.set(
         """
+        # 1.0.1
+        * Fix: gtx is rate-limited (429) from mobile networks — added MyMemory
+          as the working fallback (before LibreTranslate)
         # 1.0.0
         * Initial release: "Translate message" in the message long-press menu
         * Result dialog with Copy and Retranslate buttons (toast fallback)
