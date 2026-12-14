@@ -44,3 +44,10 @@ jobs:
           name: Translator-plugin
           path: plugins/Translator/build/outputs/**/*.zip
           if-no-files-found: error
+
+      - name: Upload TranslatorDIY plugin zip
+        uses: actions/upload-artifact@v7
+        with:
+          name: TranslatorDIY-plugin
+          path: plugins/TranslatorDIY/build/outputs/**/*.zip
+          if-no-files-found: error
